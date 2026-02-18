@@ -17,6 +17,27 @@ def calcular_area_perimetro_rectangulo():
     perimetro = 2 * (base + altura)
     return area, perimetro
 
+def calcular_perimetro_triangulo():
+    lado1 = float(input("Ingrese el valor del primer lado: "))
+    lado2 = float(input("Ingrese el valor del segundo lado: "))
+    lado3 = float(input("Ingrese el valor del tercer lado: "))
+    if lado1 < 0 or lado2 < 0 or lado3 < 0:
+        raise ValueError("Los lados del triángulo no pueden ser negativos.")
+    perimetro = lado1 + lado2 + lado3
+    return perimetro
+
+if __name__ == "__main__":
+    perimetro = calcular_perimetro_triangulo()
+    print(f"El perímetro del triángulo es: {perimetro}")
+
+def calcular_area_triangulo(): 
+    base = float(input("Ingrese la base del triángulo: "))
+    altura = float(input("Ingrese la altura del triángulo: "))
+    if base < 0 or altura < 0:
+        raise ValueError("La base y la altura no pueden ser negativas.")
+    area = (base * altura) / 2
+    return area
+
 if __name__ == "__main__":
     area = calcular_area_triangulo()
     print(f"El área del triángulo es: {area}")
