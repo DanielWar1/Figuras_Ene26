@@ -1,7 +1,7 @@
 import math
 
 def calcular_area_perimetro_cuadrado(): 
-    lado = int(input("Ingrese el valor del lado del cuadrado: "))
+    lado = float(input("Ingrese el valor del lado del cuadrado: "))
     if lado < 0:
         raise ValueError("El lado del cuadrado no puede ser negativo.")
     area = lado ** 2
@@ -9,10 +9,10 @@ def calcular_area_perimetro_cuadrado():
     return area, perimetro
 
 def calcular_area_perimetro_rectangulo():
-    base = int(input("Ingrese el valor de la base del rectangulo: "))
+    base = float(input("Ingrese el valor de la base del rectangulo: "))
     if base < 0:
         raise ValueError("La base del rectangulo no puede ser negativa.")
-    altura = int(input("Ingrese el valor de la altura del rectangulo: "))
+    altura = float(input("Ingrese el valor de la altura del rectangulo: "))
     if altura < 0:
         raise ValueError("La altura del rectangulo no puede ser negativa.")
     area = base * altura
@@ -28,10 +28,6 @@ def calcular_perimetro_triangulo():
     perimetro = lado1 + lado2 + lado3
     return perimetro
 
-if __name__ == "__main__":
-    perimetro = calcular_perimetro_triangulo()
-    print(f"El perímetro del triángulo es: {perimetro}")
-
 def calcular_area_triangulo(): 
     base = float(input("Ingrese la base del triángulo: "))
     altura = float(input("Ingrese la altura del triángulo: "))
@@ -39,10 +35,6 @@ def calcular_area_triangulo():
         raise ValueError("La base y la altura no pueden ser negativas.")
     area = (base * altura) / 2
     return area
-
-if __name__ == "__main__":
-    area = calcular_area_triangulo()
-    print(f"El área del triángulo es: {area}")
 
 def calcular_area_perimetro_circulo():
     radio = float(input("Ingrese el valor del radio del círculo: "))
@@ -52,7 +44,44 @@ def calcular_area_perimetro_circulo():
     perimetro = 2 * math.pi * radio
     return area, perimetro
 
+def main():
+    while True:
+        print("\n--- Menú de Figuras Geométricas ---")
+        print("1. Cuadrado")
+        print("2. Rectángulo")
+        print("3. Triángulo (Perímetro)")
+        print("4. Triángulo (Área)")
+        print("5. Círculo")
+        print("6. Salir")
+        
+        opcion = input("Seleccione una opción: ")
+
+        try:
+            if opcion == '1':
+                area, perimetro = calcular_area_perimetro_cuadrado()
+                print(f"El área del cuadrado es: {area}")
+                print(f"El perímetro del cuadrado es: {perimetro}")
+            elif opcion == '2':
+                area, perimetro = calcular_area_perimetro_rectangulo()
+                print(f"El área del rectángulo es: {area}")
+                print(f"El perímetro del rectángulo es: {perimetro}")
+            elif opcion == '3':
+                perimetro = calcular_perimetro_triangulo()
+                print(f"El perímetro del triángulo es: {perimetro}")
+            elif opcion == '4':
+                area = calcular_area_triangulo()
+                print(f"El área del triángulo es: {area}")
+            elif opcion == '5':
+                area, perimetro = calcular_area_perimetro_circulo()
+                print(f"El área del círculo es: {area:.2f}")
+                print(f"El perímetro del círculo es: {perimetro:.2f}")
+            elif opcion == '6':
+                print("Saliendo del programa...")
+                break
+            else:
+                print("Opción no válida, intente de nuevo.")
+        except ValueError as e:
+            print(f"Error: {e}")
+
 if __name__ == "__main__":
-    area, perimetro = calcular_area_perimetro_circulo()
-    print(f"El área del círculo es: {area}")
-    print(f"El perímetro del círculo es: {perimetro}")
+    main()
