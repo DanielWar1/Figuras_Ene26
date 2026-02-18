@@ -1,3 +1,5 @@
+import math
+
 def calcular_area_perimetro_cuadrado(): 
     lado = int(input("Ingrese el valor del lado del cuadrado: "))
     if lado < 0:
@@ -41,3 +43,16 @@ def calcular_area_triangulo():
 if __name__ == "__main__":
     area = calcular_area_triangulo()
     print(f"El área del triángulo es: {area}")
+
+def calcular_area_perimetro_circulo():
+    radio = float(input("Ingrese el valor del radio del círculo: "))
+    if radio < 0:
+        raise ValueError("El radio del círculo no puede ser negativo.")
+    area = math.pi * (radio ** 2)
+    perimetro = 2 * math.pi * radio
+    return area, perimetro
+
+if __name__ == "__main__":
+    area, perimetro = calcular_area_perimetro_circulo()
+    print(f"El área del círculo es: {area}")
+    print(f"El perímetro del círculo es: {perimetro}")
